@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rupyxloan.in/sitemap.xml
