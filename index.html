@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rupyx Loan | Personal Loan Online</title>
+  <meta name="description" content="Apply for Rupyx Loan online with transparent APR, Key Fact Statement (KFS), and RBI-compliant digital lending." />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px; }
+    .card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 6px 24px rgba(15,23,42,.06); }
+    .row { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; }
+    .summary { display: flex; justify-content: space-between; gap: 16px; background: #f1f5f9; padding: 16px; border-radius: 10px; margin-top: 18px; }
+    .cta { display: block; text-align: center; margin-top: 20px; padding: 14px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600; }
+    footer { margin-top: 28px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Rupyx Loan — Personal Loan</h1>
+      <p>पारदर्शी ब्याज दर, साइन करने से पहले KFS और सीधे बैंक खाते में वितरण।</p>
+    </header>
+
+    <section class="card">
+      <h2>EMI Calculator</h2>
+      <div class="row">
+        <label id="amtLabel">Loan Amount: ₹1,00,000</label>
+        <input id="amt" type="range" min="25000" max="500000" step="5000" value="100000" />
+      </div>
+      <div class="row">
+        <label id="tenLabel">Tenure: 12 Months</label>
+        <input id="ten" type="range" min="6" max="36" step="3" value="12" />
+      </div>
+      <div class="row">
+        <label id="rateLabel">Indicative Rate: 18% p.a.</label>
+        <input id="rate" type="range" min="14" max="26" step="1" value="18" />
+      </div>
+
+      <div class="summary">
+        <div>
+          <div>Estimated EMI</div>
+          <strong id="emiVal" style="font-size:24px;">₹9,168</strong>
+        </div>
+        <div style="text-align:right;">
+          <div>Total Payable</div>
+          <strong id="totVal" style="font-size:18px;">₹1,10,016</strong>
+        </div>
+      </div>
+
+      <a class="cta" href="disclosures.html">KFS & Disclosures देखें</a>
+    </section>
+
+    <footer>
+      Rupyx Loan | A product of [Registered NBFC Name] | RBI Reg. No: [CoR] |
+      <a href="disclosures.html">Disclosures, KFS & Grievance</a>
+    </footer>
+  </div>
+
+  <script>
+    const amt = document.getElementById("amt"), ten = document.getElementById("ten"), rate = document.getElementById("rate");
+    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    function calc() {
+      const P = +amt.value, n = +ten.value, r = (+rate.value) / 12 / 100;
+      const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      amtLabel.textContent = "Loan Amount: " + fmt(P);
+      tenLabel.textContent = "Tenure: " + n + " Months";
+      rateLabel.textContent = "Indicative Rate: " + rate.value + "% p.a.";
+      emiVal.textContent = fmt(emi);
+      totVal.textContent = fmt(emi * n);
+    }
+    [amt, ten, rate].forEach((el) => el.addEventListener("input", calc));
+    calc();
+  </script>
+</body>
+</html>
